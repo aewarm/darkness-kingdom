@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="140" viewBox="0 0 640 140">
+  <defs>
+    <linearGradient id="cloth" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#6d1c1c"/>
+      <stop offset="0.18" stop-color="#4a1114"/>
+      <stop offset="0.55" stop-color="#300a0e"/>
+      <stop offset="0.85" stop-color="#1d070b"/>
+      <stop offset="1" stop-color="#120508"/>
+    </linearGradient>
+    <linearGradient id="metal" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#b08a55"/>
+      <stop offset="0.35" stop-color="#6a4c28"/>
+      <stop offset="1" stop-color="#241708"/>
+    </linearGradient>
+    <radialGradient id="glowb" cx="0.5" cy="0.5" r="0.7">
+      <stop offset="0" stop-color="#ff8a3c" stop-opacity="0.18"/>
+      <stop offset="1" stop-color="#000" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="bg2" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.012 0.5" numOctaves="3" seed="31" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="4" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <filter id="clothgrit" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.6 0.9" numOctaves="3" seed="41" result="n"/>
+      <feColorMatrix in="n" type="saturate" values="0" result="g"/>
+      <feComponentTransfer in="g" result="a"><feFuncA type="linear" slope="0.4"/></feComponentTransfer>
+      <feComposite in="a" in2="SourceGraphic" operator="in"/>
+    </filter>
+  </defs>
+
+  <!-- cloth body: torn top and bottom edges, ragged notches at the ends -->
+  <path d="M64 14 L96 20 L128 13 L166 21 L204 14 L244 22 L286 14 L326 21 L366 14 L406 22 L448 15 L488 21 L528 14 L566 21 L576 34 L568 50 L578 68 L568 86 L578 104 L568 122 L534 128 L494 121 L454 129 L414 120 L374 128 L334 121 L294 129 L254 120 L214 128 L174 121 L134 129 L96 121 L64 128 L56 110 L64 92 L54 74 L64 56 L54 38 Z"
+        fill="url(#cloth)" stroke="#050405" stroke-width="6" stroke-linejoin="round" filter="url(#bg2)"/>
+  <path d="M64 14 L96 20 L128 13 L166 21 L204 14 L244 22 L286 14 L326 21 L366 14 L406 22 L448 15 L488 21 L528 14 L566 21"
+        fill="none" stroke="#ffb58a" stroke-opacity="0.28" stroke-width="2"/>
+  <ellipse cx="320" cy="70" rx="230" ry="52" fill="url(#glowb)"/>
+
+  <!-- left finial -->
+  <g stroke="#050405" stroke-width="5" stroke-linejoin="round">
+    <path d="M40 26 L66 18 L78 34 L78 106 L66 122 L40 114 L52 70 Z" fill="url(#metal)"/>
+    <path d="M18 46 L44 40 L46 100 L18 94 Z" fill="url(#metal)"/>
+  </g>
+  <g fill="#0a0607" stroke="#0a0607" stroke-width="1.5">
+    <circle cx="62" cy="38" r="4"/><circle cx="64" cy="70" r="4.5"/><circle cx="62" cy="102" r="4"/>
+    <circle cx="32" cy="70" r="3.4"/>
+  </g>
+  <!-- right finial -->
+  <g stroke="#050405" stroke-width="5" stroke-linejoin="round">
+    <path d="M600 26 L574 18 L562 34 L562 106 L574 122 L600 114 L588 70 Z" fill="url(#metal)"/>
+    <path d="M622 46 L596 40 L594 100 L622 94 Z" fill="url(#metal)"/>
+  </g>
+  <g fill="#0a0607" stroke="#0a0607" stroke-width="1.5">
+    <circle cx="578" cy="38" r="4"/><circle cx="576" cy="70" r="4.5"/><circle cx="578" cy="102" r="4"/>
+    <circle cx="608" cy="70" r="3.4"/>
+  </g>
+
+  <rect x="56" y="12" width="528" height="118" fill="#000" filter="url(#clothgrit)" opacity="0.3"/>
+</svg>
