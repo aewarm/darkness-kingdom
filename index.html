@@ -12,9 +12,9 @@
     <link rel="preload" href="./assets/fonts/forum-cyrillic.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="./assets/fonts/forum-latin.woff2" as="font" type="font/woff2" crossorigin />
     <title>Darkness Kingdom</title>
-    <script type="module" crossorigin src="./assets/index-C9Je-__R.js"></script>
+    <script type="module" crossorigin src="./assets/index-BZW8vSKe.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/pixi-aNtAfwdC.js">
-    <link rel="stylesheet" crossorigin href="./assets/index-CKOcL7ao.css">
+    <link rel="stylesheet" crossorigin href="./assets/index-DWRcnvcC.css">
   </head>
   <body>
     <div id="app">
@@ -77,6 +77,17 @@
               <div class="wave-meter">
                 <div class="bar wave-bar"><div class="bar-fill" id="wave-fill"></div></div>
                 <span class="wave-time" id="wave-text">0:00</span>
+              </div>
+              <div id="abyss-best" class="abyss-best hidden">
+                <span class="abyss-best-text" id="abyss-best-text"></span>
+                <button
+                  id="btn-abyss-lb"
+                  class="abyss-best-btn"
+                  type="button"
+                  data-i18n="leaderboardShort"
+                >
+                  Рекорды
+                </button>
               </div>
               <button id="btn-tree" class="btn stone wide" type="button">
                 <span data-i18n="menuTree">Дерево / Меню</span>
@@ -471,14 +482,19 @@
 
       <div id="screen-lb" class="overlay hidden">
         <div class="panel lb-panel">
-          <h2 data-i18n="leaderboard">Таблица рекордов</h2>
+          <h2 data-i18n="leaderboard">Рекорды Бездны</h2>
           <div class="result-rule" aria-hidden="true"></div>
+          <div id="lb-stats" class="lb-stats"></div>
           <div class="lb-head">
             <span data-i18n="lbTop">Топ-10</span>
             <span data-i18n="lbWave">Волна</span>
           </div>
           <div id="lb-list" class="lb-list"></div>
           <div id="lb-self" class="lb-self hidden"></div>
+          <h3 id="lb-runs-title" class="lb-runs-title hidden" data-i18n="lbMyRuns">
+            Личные забеги
+          </h3>
+          <div id="lb-runs" class="lb-runs"></div>
           <p id="lb-note" class="lb-note"></p>
           <div class="panel-actions">
             <button id="btn-lb-close" class="btn stone" type="button">
@@ -507,6 +523,7 @@
             </div>
           </div>
           <div id="result-saved" class="result-saved hidden">+0 душ сохранено</div>
+          <div id="result-best" class="result-best hidden"></div>
           <div id="result-extra" class="result-extra hidden"></div>
           <div id="result-heart" class="result-heart hidden">
             <img src="./assets/icon_heart.webp" alt="" draggable="false" />
@@ -524,7 +541,7 @@
               <span data-i18n="altar">Алтарь Сердец</span>
             </button>
             <button id="btn-result-lb" class="btn iron result-lb hidden" type="button">
-              <span data-i18n="leaderboard">Таблица рекордов</span>
+              <span data-i18n="lbRecordsBtn">Рекорды / Лидеры</span>
             </button>
             <button id="btn-result-continue" class="btn stone result-tree" type="button">
               <span data-i18n="toTree">В дерево</span>
